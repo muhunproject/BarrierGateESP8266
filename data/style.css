@@ -1,0 +1,59 @@
+h2 {
+  text-align: center;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 12px;
+  color: #111;
+  max-width: 600px;       /* biar pas di layar besar */
+  margin-left: auto;
+  margin-right: auto;
+}
+.card {
+  background: #f7f7f7;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+.row {
+  display: flex;
+  gap: 7px;
+          /* kalau sempit, otomatis turun */
+}
+.col {
+  flex: 1 1 100%;         /* default full di HP */
+}
+@media(min-width: 480px){
+  .col { flex: 1; }       /* kalau layar >480px baru dibagi rata */
+}
+label {
+  display: block;
+  font-size: 13px;
+  margin-top: 6px;
+}
+input,select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+button {
+  padding: 10px 12px;
+  margin-top: 8px;
+  font-size: 14px;
+  width: 100%;            /* tombol full di HP */
+}
+@media(min-width:480px){
+  button { width:auto; }  /* di layar lebar balik normal */
+}
+.badge {
+  display: inline-block;
+  padding: 6px;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+  font-size: 14px;
+}
+

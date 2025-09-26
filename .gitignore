@@ -1,0 +1,25 @@
+# Arduino/PlatformIO build files
+*.elf
+*.bin
+*.hex
+*.eep
+*.map
+*.a
+*.o
+
+# IDE files
+.vscode/
+.idea/
+*.json
+*.vscode
+*.code-workspace
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Arduino libraries folder (optional, jika ingin upload)
+libraries/
+
+# Environment files
+.env

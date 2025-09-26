@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- penting untuk mobile -->
+<title>Barrier Gate — SMT</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h2> 🚧Barrier Gate — SMT🚧</h2>
+
+<div class="card">
+  <div><strong>Live status:</strong> <span id="state" class="badge">-</span></div>
+  <div>S1: <span id="s1">-</span> cm | S2: <span id="s2">-</span> cm | Servo: <span id="servo">-</span>°</div>
+  <div style="margin-top:2px" class="row">
+    <button onclick="wsSend('open')">OPEN</button>
+    <button onclick="wsSend('close')">CLOSE</button>
+    <button onclick="wsSend('smooth')">SMOOTH</button>
+    <button onclick="wsSend('direct')">DIRECT</button>
+    <button onclick="wsSend('getConfig')">Refresh Config</button>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Config⚙️</h3>
+  <form id="cfgform">
+    <label>Sensor1 Threshold (cm)</label><input id="d1" type="number" name="d1">
+    <label>Sensor2 Threshold (cm)</label><input id="d2" type="number" name="d2">
+    <label>Detect Time (ms)</label><input id="dt" type="number" name="dt">
+    <label>Passed Time (ms)</label><input id="pt" type="number" name="pt">
+    <label>Timeout Close (ms)</label><input id="tc" type="number" name="tc">
+    <label>Servo Open (deg)</label><input id="so" type="number" name="so">
+    <label>Servo Close (deg)</label><input id="sc" type="number" name="sc">
+    <label>Mode</label>
+    <select id="mode">
+      <option value="smooth">smooth</option>
+      <option value="direct">direct</option>
+    </select>
+    <div style="margin-top:8px" class="row">
+      <button type="button" onclick="saveConfig()">Save Config</button>
+      <button type="button" onclick="resetDefaults()">Reset Defaults</button>
+    </div>
+  </form>
+</div>
+
+<pre id="log" class="card" style="height:120px;overflow:auto;background:#000;color:#0f0"></pre>
+
+<script src="/app.js"></script>
+</body>
+</html>
